@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+
+<div layout:fragment="content">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <!-- Judul dinamis: Tambah atau Edit -->
+                        <h4 class="mb-0" th:text="${id == null ? 'Tambah Destinasi Baru' : 'Edit Destinasi'}">Form Destinasi</h4>
+                    </div>
+                    <div class="card-body">
+                        
+                        <!-- FORM START -->
+                        <!-- enctype wajib ada karena kita upload file gambar -->
+                        <form th:action="${id == null} ? @{/destinations/add} : @{/destinations/edit/{id}(id=${id})}" 
+                              th:object="${form}" 
+                              method="post" 
+                              enctype="multipart/form-data">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama Destinasi</label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="location" class="form-label">Lokasi</label>
+                                    <input type="text" class="form-control" id="location" th:field="*{location}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="category" class="form-label">Kategori</label>
+                                    <select class="form-select" id="category" th:field="*{category}">
+                                        <option value="Alam">Wisata Alam</option>
+                                        <option value="Pantai">Pantai</option>
+                                        <option value="Gunung">Pegunungan</option>
+                                        <option value="Kuliner">Kuliner</option>
+                                        <option value="Sejarah">Sejarah & Budaya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="rating" class="form-label">Rating (1.0 - 5.0)</label>
+                                <input type="number" step="0.1" min="1" max="5" class="form-control" id="rating" th:field="*{rating}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Deskripsi</label>
+                                <textarea class="form-control" id="description" rows="4" th:field="*{description}"></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="image" class="form-label">Upload Gambar</label>
+                                <!-- Field ini namanya harus 'image' sesuai DestinationForm.java -->
+                                <input type="file" class="form-control" id="image" th:field="*{image}" accept="image/*">
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">Simpan Data</button>
+                                <a th:href="@{/destinations}" class="btn btn-secondary">Batal</a>
+                            </div>
+                        </form>
+                        <!-- FORM END -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+
+<div layout:fragment="content">
+    <div class="container mt-5">
+        <a th:href="@{/destinations}" class="btn btn-outline-secondary mb-3">&larr; Kembali</a>
+        
+        <div class="card shadow-lg">
+            <!-- Gambar Besar -->
+            <div style="max-height: 400px; overflow: hidden;" th:if="${destination.imagePath != null}">
+                <img th:src="@{'/uploads/' + ${destination.imagePath}}" class="w-100" style="object-fit: cover;">
+            </div>
+
+            <div class="card-body p-5">
+                <div class="d-flex justify-content-between">
+                    <h1 th:text="${destination.name}">Nama</h1>
+                    <h2 class="text-warning">⭐ <span th:text="${destination.rating}"></span></h2>
+                </div>
+                
+                <p class="text-muted">
+                    <i class="bi bi-geo-alt"></i> <span th:text="${destination.location}"></span> | 
+                    <span class="badge bg-success" th:text="${destination.category}"></span>
+                </p>
+
+                <hr>
+                <h4>Deskripsi</h4>
+                <p class="lead" th:text="${destination.description}"></p>
+                
+                <div class="mt-4 text-muted small">
+                    <p>Dibuat: <span th:text="${#temporals.format(destination.createdAt, 'dd-MM-yyyy HH:mm')}"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

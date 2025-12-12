@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+<head>
+    <title>Masuk - Travel Explorer</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="login-wrapper">
+        <div class="login-bg-animated">
+            <div class="login-card-v2 text-center text-md-start">
+
+                <!-- Header / icon -->
+                <div class="d-flex flex-column align-items-center mb-4">
+                    <div class="login-icon-v2 mb-3">
+                        <i class="bi bi-airplane-fill"></i>
+                    </div>
+                    <h3 class="fw-semibold mb-1">Masuk</h3>
+                    <p class="text-muted small mb-0 text-center">
+                        Masuk dengan akunmu untuk melanjutkan petualangan.
+                    </p>
+                </div>
+
+                <!-- Form login -->
+                <form th:action="@{/auth/login/post}" method="post" th:object="${loginForm}">
+
+                    <!-- Pesan error global -->
+                    <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger py-2 small">
+                        <th:block th:each="err : ${#fields.globalErrors()}" th:text="${err}"></th:block>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label small fw-semibold">Email</label>
+                        <input
+                                type="email"
+                                class="form-control form-control-sm"
+                                id="inputEmail"
+                                th:field="*{email}"
+                                th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                        />
+                        <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                            <th:block th:each="err : ${#fields.errors('email')}" th:text="${err}"></th:block>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-2">
+                        <label for="inputPassword" class="form-label small fw-semibold">Kata Sandi</label>
+                        <input
+                                type="password"
+                                class="form-control form-control-sm"
+                                id="inputPassword"
+                                th:field="*{password}"
+                                th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                        />
+                        <div th:if="${#fields.hasErrors('password')}" class="invalid-feedback">
+                            <th:block th:each="err : ${#fields.errors('password')}" th:text="${err}"></th:block>
+                        </div>
+                    </div>
+
+                    <!-- Remember me + lupa password -->
+                    <div class="d-flex justify-content-between align-items-center mb-3 small">
+                        <div class="form-check">
+                            <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="optionRememberMe"
+                                    th:field="*{rememberMe}"
+                            />
+                            <label class="form-check-label" for="optionRememberMe">
+                                Ingat saya
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none">Lupa kata sandi?</a>
+                    </div>
+
+                    <!-- Tombol -->
+                    <button type="submit" class="btn btn-primary mb-3">
+                        Masuk
+                    </button>
+
+                    <p class="text-center small mb-0 text-muted">
+                        Belum memiliki akun?
+                        <a th:href="@{/auth/register}" class="fw-semibold text-decoration-none">Daftar</a>
+                    </p>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

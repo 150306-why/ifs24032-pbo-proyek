@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+<head>
+    <title>Daftar - Travel Explorer</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="login-wrapper">
+        <div class="login-bg-animated">
+            <div class="login-card-v2 text-center text-md-start">
+
+                <!-- Header / icon -->
+                <div class="d-flex flex-column align-items-center mb-4">
+                    <div class="login-icon-v2 mb-3">
+                        <i class="bi bi-airplane-fill"></i>
+                    </div>
+                    <h3 class="fw-semibold mb-1">Buat Akun Baru</h3>
+                    <p class="text-muted small mb-0 text-center">
+                        Lengkapi data untuk mulai menjelajahi destinasi favoritmu.
+                    </p>
+                </div>
+
+                <!-- Form register -->
+                <form th:action="@{/auth/register/post}" method="post" th:object="${registerForm}">
+
+                    <!-- Pesan Error Global -->
+                    <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger py-2 small">
+                        <th:block th:each="err : ${#fields.globalErrors()}" th:text="${err}"></th:block>
+                    </div>
+
+                    <!-- Nama -->
+                    <div class="mb-3">
+                        <label for="inputName" class="form-label small fw-semibold">Nama Lengkap</label>
+                        <input
+                                type="text"
+                                class="form-control form-control-sm"
+                                id="inputName"
+                                th:field="*{name}"
+                                th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                                placeholder="Nama lengkap"
+                        />
+                        <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                            <th:block th:each="err : ${#fields.errors('name')}" th:text="${err}"></th:block>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label small fw-semibold">Email</label>
+                        <input
+                                type="email"
+                                class="form-control form-control-sm"
+                                id="inputEmail"
+                                th:field="*{email}"
+                                th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                                placeholder="nama@email.com"
+                        />
+                        <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                            <th:block th:each="err : ${#fields.errors('email')}" th:text="${err}"></th:block>
+                        </div>
+                    </div>
+
+                    <!-- Kata Sandi -->
+                    <div class="mb-3">
+                        <label for="inputPassword" class="form-label small fw-semibold">Kata Sandi</label>
+                        <input
+                                type="password"
+                                class="form-control form-control-sm"
+                                id="inputPassword"
+                                th:field="*{password}"
+                                th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'"
+                                placeholder="Minimal 6 karakter"
+                        />
+                        <div th:if="${#fields.hasErrors('password')}" class="invalid-feedback">
+                            <th:block th:each="err : ${#fields.errors('password')}" th:text="${err}"></th:block>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Daftar -->
+                    <button type="submit" class="btn btn-primary mb-3">
+                        Daftar
+                    </button>
+
+                    <p class="text-center small mb-0 text-muted">
+                        Sudah memiliki akun?
+                        <a th:href="@{/auth/login}" class="fw-semibold text-decoration-none">Masuk</a>
+                    </p>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+
+<div layout:fragment="content">
+    <div class="container my-4">
+
+        <!-- Hero + tombol tambah + search -->
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+                <div>
+                    <h2 class="mb-1">🌍 Explore Destinations</h2>
+                    <p class="text-muted mb-0">Temukan dan simpan tempat wisata favoritmu.</p>
+                </div>
+                <a th:href="@{/destinations/add}" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Tambah Destinasi
+                </a>
+            </div>
+
+            <!-- Search Bar -->
+            <form class="d-flex gap-2" th:action="@{/destinations}" method="get">
+                <input class="form-control" type="search" name="search"
+                       th:value="${param.search}"
+                       placeholder="Cari nama tempat, kota, atau deskripsi..." aria-label="Search">
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search me-1"></i> Cari
+                </button>
+            </form>
+        </div>
+
+        <!-- Grid Card View -->
+        <div class="row row-cols-1 row-cols-md-3 g-4" th:if="${!destinations.empty}">
+            <div class="col" th:each="dest : ${destinations}">
+                <!-- Link membungkus seluruh card -->
+                <a th:href="@{/destinations/{id}(id=${dest.id})}"
+                   class="text-decoration-none text-reset">
+                    <div class="card h-100 border-0 destination-card">
+
+                        <!-- Gambar -->
+                        <div class="ratio ratio-4x3">
+                            <img th:if="${dest.imagePath != null}"
+                                 th:src="@{'/uploads/' + ${dest.imagePath}}"
+                                 class="card-img-top"
+                                 style="object-fit: cover;"
+                                 alt="Foto Wisata">
+                            <img th:unless="${dest.imagePath != null}"
+                                 src="https://via.placeholder.com/600x400?text=No+Image"
+                                 class="card-img-top"
+                                 style="object-fit: cover;"
+                                 alt="No Image">
+                        </div>
+
+                        <div class="card-body">
+                            <span class="badge mb-2" th:text="${dest.category}">Kategori</span>
+                            <h5 class="card-title mb-1 text-truncate" th:text="${dest.name}">Nama Tempat</h5>
+                            <p class="text-muted mb-1 small">
+                                <i class="bi bi-geo-alt"></i>
+                                <span th:text="${dest.location}">Lokasi</span>
+                            </p>
+                            <p class="card-text small text-muted text-truncate"
+                               th:text="${dest.description}">Deskripsi...</p>
+                        </div>
+
+                        <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <span th:text="${dest.rating}">4.5</span>/5.0
+                            </span>
+                            <div class="btn-group btn-group-sm">
+                                <a th:href="@{/destinations/{id}(id=${dest.id})}"
+                                   class="btn btn-outline-primary">Detail</a>
+                                <a th:href="@{/destinations/edit/{id}(id=${dest.id})}"
+                                   class="btn btn-outline-secondary">Edit</a>
+                                <a th:href="@{/destinations/delete/{id}(id=${dest.id})}"
+                                   class="btn btn-outline-danger"
+                                   onclick="return confirm('Yakin ingin menghapus data ini?');">Hapus</a>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Pesan jika data kosong -->
+        <div th:if="${destinations.empty}" class="text-center mt-5 p-5 bg-light rounded-3 shadow-sm">
+            <h3 class="text-muted mb-2">Belum ada data destinasi.</h3>
+            <p class="mb-3">Yuk mulai tambahkan tempat wisata favoritmu!</p>
+            <a th:href="@{/destinations/add}" class="btn btn-primary">Tambah Sekarang</a>
+        </div>
+    </div>
+</div>
+</html>
